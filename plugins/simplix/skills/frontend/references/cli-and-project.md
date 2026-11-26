@@ -30,10 +30,12 @@ Framework pages: `simplix-react:docs/en/guides/cli-usage.md`, `simplix-react:doc
 | `simplix-react validate` | checks packages, contracts, layers, imports and translations | `--fix` |
 | `simplix-react meta` | generates domain packages from SimpliX Meta | `--domain`, `--offline`, `--force` |
 | `simplix-react meta-diff <domain>` | compares what a domain generates from the API document with what it generates from SimpliX Meta | `--root`, `--package`, `--expect`, `--json` |
+| `simplix-react meta-info <entity>` | prints what the committed SimpliX Meta offers a screen over an entity: list, sort, search, filters, actions and fields | |
 
 - `simplix-react validate` ends with exit code 1 when it finds an error, which makes it a check for a pipeline.
 - Without `--module`, `scaffold` picks the module only when the project has exactly one.
 - A later run of `simplix-react openapi` compares the document with the snapshot of the last run and writes the generated folder again only when something changed. `--force` writes it regardless.
+- `scaffold`, `meta-info` and the screen checks read an entity from SimpliX Meta only when its domain is listed under `meta.export` of the document's entry in `simplix.config.ts`. An entity of a domain that is not listed is treated as not served by SimpliX Meta, whatever the snapshot holds.
 
 ## Generating from an API document
 
