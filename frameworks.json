@@ -20,7 +20,7 @@
         "framework": "simplix",
         "registry": "generator"
       },
-      "simplix": {
+      "simplix-react": {
         "framework": "simplix-react",
         "registry": "react-cli"
       }

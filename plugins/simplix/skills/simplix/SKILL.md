@@ -44,7 +44,7 @@ An entity that needs an API and screens is built in this order, and each step is
 
 1. Backend: write the entity and its repository, describe it in the entity yml, and generate the service, the controller and the DTOs with `simplix-boot`. The handbook is `backend`; the fields a list may search and sort by are declared there, on the search DTO.
 2. Contract: the backend publishes its API document, and SimpliX Meta where the project uses it. Both are read by the frontend build, so the backend has to run with the change in it.
-3. Frontend: generate the domain package again with `simplix openapi <spec>`, then write the screens of the entity with `simplix scaffold <entity> --module <module>`. The handbook is `frontend`.
+3. Frontend: generate the domain package again with `simplix-react openapi <spec>`, then write the screens of the entity with `simplix-react scaffold <entity> --module <module>`. The handbook is `frontend`.
 4. Browser: drive the screens under `frontend-e2e`.
 
 What has to agree across the layers:

@@ -24,7 +24,7 @@ written a second time.
 - Build it in the area's core kit, never in one design kit, so every design kit of the area has it;
   a design kit draws it differently only through its stylesheet.
 - A whole screen shape also gets its CLI template in the core kit's `templates/`, so a product
-  generates it with `simplix add-page` or `simplix scaffold` in whichever design it draws.
+  generates it with `simplix-react add-page` or `simplix-react scaffold` in whichever design it draws.
 - Typecheck it in the core kit and in every design kit, run the kit repository's template gate when
   a template changed, then render it in the mockup in every presentation and mode.
 

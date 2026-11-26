@@ -2,7 +2,7 @@
 
 Framework pages: `simplix-react:docs/en/guides/ui-components.md`, `simplix-react:docs/en/core-concepts/ui-components.md`, `simplix-react:docs/en/guides/consumer-styling-setup.md`, `simplix-react:docs/en/guides/consumer-design-customization.md`.
 
-`@simplix-react/ui` gives compound components for the screens of an entity. `simplix scaffold <entity>` writes a first version of them into a module; edit what it wrote rather than building the same screens by hand.
+`@simplix-react/ui` gives compound components for the screens of an entity. `simplix-react scaffold <entity>` writes a first version of them into a module; edit what it wrote rather than building the same screens by hand.
 
 ## The pieces
 

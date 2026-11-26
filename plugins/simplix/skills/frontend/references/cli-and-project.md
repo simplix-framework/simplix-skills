@@ -19,21 +19,21 @@ Framework pages: `simplix-react:docs/en/guides/cli-usage.md`, `simplix-react:doc
 
 | Command | Does | Options a task usually needs |
 | --- | --- | --- |
-| `simplix init <name>` | creates the workspace | `--scope`, `--no-demo`, `--no-i18n`, `--no-auth`, `--no-access`, `--yes` |
-| `simplix openapi <spec>` | generates domain packages from an API document, a file or a URL | `--domain`, `--entities`, `--output`, `--force`, `--no-http`, `--offline`, `--yes` |
-| `simplix add-domain <name>` | adds the skeleton of a domain package to fill in by hand | `--no-i18n`, `--yes` |
-| `simplix add-module <name>` | adds a feature module with its layers | `--no-i18n`, `--yes` |
-| `simplix scaffold <entity>` | writes the list, form and detail of an entity into a module | `--module`, `--output`, `--native`, `--app` |
-| `simplix add-app <name>` | adds an application | `--native`, `--yes` |
-| `simplix init-ui` | initializes `@simplix-react/ui` in the project | `--yes` |
-| `simplix i18n-codegen` | generates key types from the translation files of the modules | `--watch` |
-| `simplix validate` | checks packages, contracts, layers, imports and translations | `--fix` |
-| `simplix meta` | generates domain packages from SimpliX Meta | `--domain`, `--offline`, `--force` |
-| `simplix meta-diff <domain>` | compares what a domain generates from the API document with what it generates from SimpliX Meta | `--root`, `--package`, `--expect`, `--json` |
+| `simplix-react init <name>` | creates the workspace | `--scope`, `--no-demo`, `--no-i18n`, `--no-auth`, `--no-access`, `--yes` |
+| `simplix-react openapi <spec>` | generates domain packages from an API document, a file or a URL | `--domain`, `--entities`, `--output`, `--force`, `--no-http`, `--offline`, `--yes` |
+| `simplix-react add-domain <name>` | adds the skeleton of a domain package to fill in by hand | `--no-i18n`, `--yes` |
+| `simplix-react add-module <name>` | adds a feature module with its layers | `--no-i18n`, `--yes` |
+| `simplix-react scaffold <entity>` | writes the list, form and detail of an entity into a module | `--module`, `--output`, `--native`, `--app` |
+| `simplix-react add-app <name>` | adds an application | `--native`, `--yes` |
+| `simplix-react init-ui` | initializes `@simplix-react/ui` in the project | `--yes` |
+| `simplix-react i18n-codegen` | generates key types from the translation files of the modules | `--watch` |
+| `simplix-react validate` | checks packages, contracts, layers, imports and translations | `--fix` |
+| `simplix-react meta` | generates domain packages from SimpliX Meta | `--domain`, `--offline`, `--force` |
+| `simplix-react meta-diff <domain>` | compares what a domain generates from the API document with what it generates from SimpliX Meta | `--root`, `--package`, `--expect`, `--json` |
 
-- `simplix validate` ends with exit code 1 when it finds an error, which makes it a check for a pipeline.
+- `simplix-react validate` ends with exit code 1 when it finds an error, which makes it a check for a pipeline.
 - Without `--module`, `scaffold` picks the module only when the project has exactly one.
-- A later run of `simplix openapi` compares the document with the snapshot of the last run and writes the generated folder again only when something changed. `--force` writes it regardless.
+- A later run of `simplix-react openapi` compares the document with the snapshot of the last run and writes the generated folder again only when something changed. `--force` writes it regardless.
 
 ## Generating from an API document
 
@@ -64,11 +64,11 @@ export default defineConfig({
 ## Starting from nothing
 
 ```bash
-simplix init my-app -y
+simplix-react init my-app -y
 cd my-app
 pnpm install
-simplix openapi ./specs/api.json -y
-simplix add-module catalog -y
-simplix scaffold product --module catalog
-simplix validate
+simplix-react openapi ./specs/api.json -y
+simplix-react add-module catalog -y
+simplix-react scaffold product --module catalog
+simplix-react validate
 ```
