@@ -63,6 +63,15 @@ Run this after the entity yml, a template or the generator changed. `promote` me
 - `promote` keeps an import a template dropped while hand-written code of the file still names the class. Compile the module after `promote` all the same, before `generated` is read as the result: `generated` compares text and compiles nothing.
 - `generated` ends with exit code 1 while any file is `stale`, `conflict` or `no-base`, which makes it a check for a pipeline.
 
+## Files generated once that have no yml
+
+A service, controller, DTO file and service test that follow the generator's shape but have no entity yml receive no template change. To bring them under the generator:
+
+- Write the yml from the classes the project has, not from the defaults of `config`: `views`, `searchOperators`, `sortable`, `required` and `maxLength` from the DTOs, `controllerName`, `thymeleafBaseDir` and `permissionGroup` from the controller. The render has to declare the same fields in every DTO class as the file does: a field the yml adds is one `promote --force` from being exposed.
+- Store as the base a render the files came from. Where the project still has the templates they were generated with, render with those and run `promote --adopt`, then render with the current templates and run `promote`, which merges the difference.
+- A conflict region resolved to the edited side drops every template change inside it. Read each such region, and scan the merged files for the forms the current templates replaced, such as a collection body without `@Valid` on its element or a save that answers without reading the row again.
+- `generated` ending with exit code 0 says the files are tracked. Whether they carry what the templates carry is what the two readings above settle.
+
 ## Templates and application classes
 
 - Templates come with the generator. A file of the same relative path under `.simplix/templates` replaces the built-in one; `simplix-boot templates` lists which is in use and `simplix-boot templates --eject` copies built-in templates into the project.
