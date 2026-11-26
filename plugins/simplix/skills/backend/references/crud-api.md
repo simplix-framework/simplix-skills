@@ -48,6 +48,7 @@ public interface AuthorRepository extends SimpliXBaseRepository<Author, String> 
 - `@NameField` marks the field a record is named by on a screen: the first column of its list, the name in a delete confirmation, the title of its detail.
 - The generator reads column lengths, nullability and comments from the entity, so state them on the entity rather than only in a DTO.
 - The generator expects the repository in a `repository` package beside the `entity` package of the entity unless the project configures it to generate repositories.
+- [2.x] A column mapped with `@Type(JsonType.class)` of hypersistence-utils can hold a plain class or a record: simplix-hibernate hands the column type its mapper and its copy, in the application and in a `@DataJpaTest` slice. See `simplix:simplix-hibernate/docs/en/configuration-reference.md`.
 
 ## The endpoints a generated controller serves
 
@@ -116,3 +117,6 @@ throw new SimpliXGeneralException(ErrorCode.GEN_NOT_FOUND, "Author not found", M
 ## Validation
 
 Declare Bean Validation constraints on the request class and take it as `@RequestBody @Validated`. The validators the framework adds, such as the unique checks `@UniqueField` and `@UniqueFields`, are in `simplix:simplix-core/docs/en/validating-input.md`.
+
+- A body that is a collection is validated per element only when the element type carries `@Valid`, as in `@RequestBody Set<@Valid AuthorUpdateDTO>`. A bare set or list is accepted unchecked. The generated batch endpoints declare it, and a failing element is answered like a failing field.
+- `@FieldLabel` names a property in a validation answer and in SimpliX Meta. It sits on the field, or on the getter of a property no field holds. See `simplix:simplix-core/docs/en/describing-entities-for-screens.md`.

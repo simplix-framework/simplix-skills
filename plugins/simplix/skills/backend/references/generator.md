@@ -60,7 +60,7 @@ Run this after the entity yml, a template or the generator changed. `promote` me
 - A `conflict` leaves the module file without any template change of that run. Resolve it in the conflict file as the framework page describes, not by copying parts of the generated tree by hand.
 - `promote --force` overwrites every file with the fresh render, edits included. Use it only when the edits are meant to be discarded.
 - A method deleted from a promoted file comes back as a `conflict` when a later template change falls inside that method. The deletion is the edit to keep: resolve that region to the edited side.
-- A merge that applies cleanly can still break the file: a template change that drops an import removes it from a file whose hand-written code still uses the class. Compile the module after `promote`, before `generated` is read as the result.
+- `promote` keeps an import a template dropped while hand-written code of the file still names the class. Compile the module after `promote` all the same, before `generated` is read as the result: `generated` compares text and compiles nothing.
 - `generated` ends with exit code 1 while any file is `stale`, `conflict` or `no-base`, which makes it a check for a pipeline.
 
 ## Templates and application classes
