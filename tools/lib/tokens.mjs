@@ -56,7 +56,8 @@ export function createExtractor(vocabulary, frameworkIds) {
   const javaImport = new RegExp(`^\\s*import\\s+(?:static\\s+)?((?:${javaRoots})\\.[A-Za-z0-9_.]+?)(?:\\.\\*)?;?\\s*$`);
   const scriptImport = new RegExp(`import\\s+(?:type\\s+)?([^;'"]*?)\\s+from\\s+["']((?:${scopes})/[^"']+)["']`, "g");
   const packageName = new RegExp(`(?:${scopes})/[a-z0-9-]+`, "g");
-  const cli = new RegExp(`(?<![\\w@/.-])(${tools})\\s+([a-z][a-z0-9-]*)((?:\\s+[^\\s|;&]+)*)`);
+  // A tool name that opens a placeholder (`<simplix-react checkout>`) describes an argument and calls nothing.
+  const cli = new RegExp(`(?<![\\w@/.<-])(${tools})\\s+([a-z][a-z0-9-]*)((?:\\s+[^\\s|;&]+)*)`);
   const cliSpan = new RegExp(`^(?:(?:npx|pnpm exec|pnpm)\\s+)?(?:${tools})\\s`);
 
   const cliToken = (text) => {

@@ -33,7 +33,7 @@ export function skillsRepo({ body = "# Demo\n\nRead `references/guide.md`.", ref
       propertyRoots: ["simplix"],
       javaPackages: ["dev.simplecore"],
       packageScopes: ["@simplix-react"],
-      commands: { "simplix-boot": { framework: "simplix", registry: "generator" }, simplix: { framework: "simplix-react", registry: "react-cli" } },
+      commands: { "simplix-boot": { framework: "simplix", registry: "generator" }, "simplix-react": { framework: "simplix-react", registry: "react-cli" } },
     },
     frameworks: { [framework]: { path: "unused", sources: [":(glob)**/src/**"], lines: { "1.x": { branch: "main", track: "tags", tagPattern: "v1.*" }, next: { branch: "main", track: "branch" } } } },
     skills: { "plugins/demo-plugin/skills/demo-skill": { [framework]: lines } },

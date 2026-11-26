@@ -95,8 +95,10 @@ test("the generator and the simplix-react tool answer for their commands and fla
     "drift: simplix-boot has no command vanish in simplix 1.x (v1.0.0)",
   ]);
   const react = frameworkRepo("simplix-react");
-  assert.deepEqual(drift("```bash\npnpm exec simplix build --watch --out dist\n```", { framework: react }), []);
-  assert.deepEqual(drift("Run `simplix build --fast`.", { framework: react }), ["drift: simplix build has no --fast in simplix-react 1.x (v1.0.0)"]);
+  assert.deepEqual(drift("```bash\npnpm exec simplix-react build --watch --out dist\n```", { framework: react }), []);
+  assert.deepEqual(drift("Run `simplix-react build --fast`.", { framework: react }), ["drift: simplix-react build has no --fast in simplix-react 1.x (v1.0.0)"]);
+  assert.deepEqual(drift("Run `simplix-react vanish`.", { framework: react }), ["drift: simplix-react has no command vanish in simplix-react 1.x (v1.0.0)"]);
+  assert.deepEqual(drift("```bash\nnode tool.mjs --framework <simplix-react checkout>\n```", { framework: react }), []);
 });
 
 test("the newest refs: a release the lock has not followed is a finding, a branch that moved is a note", () => {
