@@ -20,5 +20,5 @@ A frontend built on simplix-react generates its client from what the backend pub
 
 - The name of an operation in the document comes from its controller and method. Renaming either changes the generated client.
 - `simplix.dev.meta.enabled` and `simplix.dev.i18n.enabled` switch the development endpoints on. They belong in a development profile.
-- `GET /dev/meta/dto` refuses a document it cannot describe with status 409. `message` names every refused declaration and `detail` lists them one by one: correct them all, then request the document again. See `simplix:spring-boot-starter-simplix/docs/en/publishing-metadata-for-clients.md`.
+- `GET /dev/meta/dto` refuses a document it cannot describe with status 409. `message` names every refused declaration and `errorDetail` lists them one by one: correct them all, then request the document again. See `simplix:spring-boot-starter-simplix/docs/en/publishing-metadata-for-clients.md`.
 - A field, an operation or a permission that changed is a change the frontend has to regenerate from. Report it with the change.
