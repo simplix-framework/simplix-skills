@@ -1,16 +1,16 @@
 {
   "simplix": {
     "2.x": {
-      "ref": "v2.0.6",
-      "commit": "c37038383cd8429898832d7e83bf252090fd0ec3"
+      "ref": "v2.0.7",
+      "commit": "3641f32775b3c77697b80bcef9a842836487e04f"
     },
     "1.x": {
-      "ref": "v1.3.4",
-      "commit": "88528822d06190a6dd5ea24ad027b42158d8c226"
+      "ref": "v1.3.5",
+      "commit": "5d81e6d5517c433725b4c368bf509c71435fe7c9"
     },
     "next": {
       "ref": "main",
-      "commit": "4164e96a90497ee550e9b18e6a1826129bcd4789"
+      "commit": "8dacccfc39b449b2da559b4f0692e3db6b40dc1f"
     }
   },
   "searchable-jpa": {
@@ -29,18 +29,18 @@
   },
   "simplix-react": {
     "0.x": {
-      "ref": "v0.3.12",
-      "commit": "d06f08ba9c4b912a0a0bdfc78f6e46665a68e079"
+      "ref": "v0.3.13",
+      "commit": "5d3fcc787dc9b882c6732e372ee62e548a4c62c4"
     },
     "next": {
       "ref": "main",
-      "commit": "c3285bb78d1ca0657f81724188866881a489095c"
+      "commit": "c0821d83e9d117fc69888387fa2d2587113fd7b2"
     }
   },
   "simplix-react-ui-kits": {
     "next": {
       "ref": "main",
-      "commit": "2a53680cc26157c7c65d58e679071e317fc0f8cb"
+      "commit": "15183217a28c56bf7cdc32b6ac5c1157ffdab799"
     }
   }
 }

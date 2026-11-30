@@ -32,6 +32,7 @@ import { CrudList, useCrudList } from "@simplix-react/ui";
 - `useCrudFormSubmit` takes the create and the update mutation, decides which applies from the presence of an id, and returns the field errors a server answered with.
 - The field components of the UI package take explicit value and change props.
 - `useUnsavedChanges` and `useBeforeUnload` are the hooks for a form that must not lose unsaved changes.
+- A stored phone number is read through `usePhoneText`, which gives it as text in the form written across countries, and `PhoneCell` draws it in a list.
 
 ## Changing the design
 

@@ -35,6 +35,8 @@ Framework pages: `simplix-react:docs/en/guides/cli-usage.md`, `simplix-react:doc
 - `simplix-react validate` ends with exit code 1 when it finds an error, which makes it a check for a pipeline.
 - Without `--module`, `scaffold` picks the module only when the project has exactly one.
 - A later run of `simplix-react openapi` compares the document with the snapshot of the last run and writes the generated folder again only when something changed. `--force` writes it regardless.
+- `simplix-react meta` titles a second surface over an entity by the names SimpliX Meta states for its tag: the label, the plural and the description. A name the tag does not state is left out of the catalog, and the fix is a message key in the backend.
+- A command that adds a dependency to a package writes it as `catalog:` when the workspace catalog holds it.
 - `scaffold`, `meta-info` and the screen checks read an entity from SimpliX Meta only when its domain is listed under `meta.export` of the document's entry in `simplix.config.ts`. An entity of a domain that is not listed is treated as not served by SimpliX Meta, whatever the snapshot holds.
 
 ## Generating from an API document

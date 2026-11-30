@@ -7,7 +7,7 @@ description: "Entry point for work in a project built on the SimpliX stack: the 
 
 SimpliX is a stack for building business applications: a Spring Boot framework with a code generator, a search library for JPA, and a React framework that derives its client from the contract the backend publishes. Each part has its own handbook. This skill finds the parts a project uses and routes to them.
 
-Verified against 2.0.6, 1.3.4, 2.1.2, 1.2.2 and 0.3.12.
+Verified against 2.0.7, 1.3.5, 2.1.2, 1.2.2 and 0.3.13.
 
 ## The parts
 

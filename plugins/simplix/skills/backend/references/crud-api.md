@@ -89,7 +89,7 @@ public class CatalogStatisticsController {
 - Return a `SimpliXApiResponse`, guard the method with the same permission check as the generated ones, and add `@SimpliXStandardApi` so the standard responses are described in the API document.
 - `SimpliXBaseController` keeps the service in the protected field `service` and already carries `@SimpliXStandardApi`.
 - `SimpliXBaseService` takes the repository and the `EntityManager`. It reads by id, by ids and by page, as entities or as projections, saves, deletes, and runs a search with `findAllWithSearch`. Use those methods before writing a query of your own.
-- `@SimpliXDefaultSort` and `@SimpliXListFigures` on a controller describe the default order and the figures of a list for clients. A field named there has to be sortable or declared in the search DTO of the entity.
+- `@SimpliXDefaultSort` and `@SimpliXListFigures` on a controller describe the default order and the figures of a list for clients. A field named there has to be sortable or declared in the search DTO of the entity. `@SimpliXListFigures` belongs on a controller of an entity: SimpliX Meta refuses it on a controller of none, which serves its figures from a method written by hand.
 
 ## The response
 
@@ -116,7 +116,7 @@ throw new SimpliXGeneralException(ErrorCode.GEN_NOT_FOUND, "Author not found", M
 
 ## Validation
 
-Declare Bean Validation constraints on the request class and take it as `@RequestBody @Validated`. The validators the framework adds, such as the unique checks `@UniqueField` and `@UniqueFields`, are in `simplix:simplix-core/docs/en/validating-input.md`.
+Declare Bean Validation constraints on the request class and take it as `@RequestBody @Validated`. The validators the framework adds, such as the unique checks `@UniqueField` and `@UniqueFields` and the phone check `@PhoneNumber` (a valid number of its country written as E.164), are in `simplix:simplix-core/docs/en/validating-input.md`.
 
 - A body that is a collection is validated per element only when the element type carries `@Valid`, as in `@RequestBody Set<@Valid AuthorUpdateDTO>`. A bare set or list is accepted unchecked. The generated batch endpoints declare it, and a failing element is answered like a failing field.
 - `@FieldLabel` names a property in a validation answer and in SimpliX Meta. It sits on the field, or on the getter of a property no field holds. See `simplix:simplix-core/docs/en/describing-entities-for-screens.md`.

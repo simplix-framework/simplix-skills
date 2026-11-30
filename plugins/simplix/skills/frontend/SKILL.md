@@ -7,7 +7,7 @@ description: "Handbook for frontend work in a project built on simplix-react. Us
 
 simplix-react derives a typed client, query hooks, form hooks and mock handlers from one contract per domain. The contract is written once, usually generated from the API document of the backend, and everything else follows from it.
 
-Verified against 0.3.12.
+Verified against 0.3.13.
 
 ## Before anything else
 
